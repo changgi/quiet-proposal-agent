@@ -1,0 +1,116 @@
+{
+  "schema": "verify-report.v1",
+  "project": "/workspace/repos/quiet-proposal-agent",
+  "name": "quiet-proposal-agent",
+  "stack": "other",
+  "started_at": "2026-12-25T18:17:59",
+  "build": [
+    {
+      "command": "node --check engine/triage.js && node --check engine/policy.js && node --check engine/baseline.js && node --check app/app.js && node --check server/server.mjs",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.007,
+      "timed_out": false,
+      "ok": true
+    }
+  ],
+  "launch": {
+    "command": "HOST=127.0.0.1 PORT=8787 node server/server.mjs",
+    "health_url": "http://127.0.0.1:8787/api/health",
+    "ready": true,
+    "ready_ms": 455,
+    "last_error": null
+  },
+  "checks": [
+    {
+      "command": "curl -s http://127.0.0.1:8787/api/health",
+      "exit_code": 0,
+      "stdout": "{\"ok\":true,\"service\":\"quiet-proposal-agent\",\"version\":\"1.0.0\",\"scenarios\":32,\"activeRules\":2}",
+      "stderr": "",
+      "seconds": 0.057,
+      "timed_out": false,
+      "name": "health-ok",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8787/",
+      "exit_code": 0,
+      "stdout": "200",
+      "stderr": "",
+      "seconds": 0.028,
+      "timed_out": false,
+      "name": "index-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8787/app/app.js",
+      "exit_code": 0,
+      "stdout": "200",
+      "stderr": "",
+      "seconds": 0.025,
+      "timed_out": false,
+      "name": "app-js-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s http://127.0.0.1:8787/api/scenarios | head -c 40",
+      "exit_code": 0,
+      "stdout": "{\"count\":32,\"scenarios\":[{\"id\":\"N01\",\"ti",
+      "stderr": "",
+      "seconds": 0.025,
+      "timed_out": false,
+      "name": "scenarios-api",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "stdout": "회귀시험 결과를 돌려주고, 통과한 것만 활성화\n  ---\n  duration_ms: 2073.670813\n  ...\n# Subtest: POST /api/decide — 없는 알림은 404\nok 29 - POST /api/decide — 없는 알림은 404\n  ---\n  duration_ms: 5.593314\n  ...\n# Subtest: GET /api/benchmark — 실측 보고서를 그대로 돌려준다\nok 30 - GET /api/benchmark — 실측 보고서를 그대로 돌려준다\n  ---\n  duration_ms: 4.752623\n  ...\n# Subtest: deriveSignals — 내가 마지막에 답장하면 myLast, 약속 플래그가 있으면 promise\nok 31 - deriveSignals — 내가 마지막에 답장하면 myLast, 약속 플래그가 있으면 promise\n  ---\n  duration_ms: 2.500252\n  ...\n# Subtest: deriveSignals — 참조만 된 메일은 ccOnly, 뉴스레터는 bulk, 자동·반송은 autoReply\nok 32 - deriveSignals — 참조만 된 메일은 ccOnly, 뉴스레터는 bulk, 자동·반송은 autoReply\n  ---\n  duration_ms: 0.38163\n  ...\n# Subtest: deriveSignals — 감사 인사, 거절 완료, 낮은 우선순위, 오래 묵은 문의\nok 33 - deriveSignals — 감사 인사, 거절 완료, 낮은 우선순위, 오래 묵은 문의\n  ---\n  duration_ms: 0.28067\n  ...\n# Subtest: classifyThread — Q1 이미 답장 끝\nok 34 - classifyThread — Q1 이미 답장 끝\n  ---\n  duration_ms: 0.246681\n  ...\n# Subtest: classifyThread — Q2 참조·공지·뉴스레터\nok 35 - classifyThread — Q2 참조·공지·뉴스레터\n  ---\n  duration_ms: 0.16096\n  ...\n# Subtest: classifyThread — Q3 자동 회신·발송 실패\nok 36 - classifyThread — Q3 자동 회신·발송 실패\n  ---\n  duration_ms: 0.16197\n  ...\n# Subtest: classifyThread — Q4 단순 감사·확인 인사\nok 37 - classifyThread — Q4 단순 감사·확인 인사\n  ---\n  duration_ms: 0.13794\n  ...\n# Subtest: classifyThread — Q5 거절 완료 스레드\nok 38 - classifyThread — Q5 거절 완료 스레드\n  ---\n  duration_ms: 0.11817\n  ...\n# Subtest: classifyThread — Q6 정보 공유·낮은 우선순위\nok 39 - classifyThread — Q6 정보 공유·낮은 우선순위\n  ---\n  duration_ms: 0.29247\n  ...\n# Subtest: classifyThread — W1 직접 문의(나에게만 온 질문)\nok 40 - classifyThread — W1 직접 문의(나에게만 온 질문)\n  ---\n  duration_ms: 0.382661\n  ...\n# Subtest: classifyThread — W2 제안·견적\nok 41 - classifyThread — W2 제안·견적\n  ---\n  duration_ms: 0.20948\n  ...\n# Subtest: classifyThread — W3 내 후속 약속\nok 42 - classifyThread — W3 내 후속 약속\n  ---\n  duration_ms: 0.12707\n  ...\n# Subtest: classifyThread — W4 마감·계약 임박(물음표 없는 안내 포함)\nok 43 - classifyThread — W4 마감·계약 임박(물음표 없는 안내 포함)\n  ---\n  duration_ms: 0.13161\n  ...\n# Subtest: classifyThread — 판단 갈림: 광고·협찬, 공유 질문, 오래 묵은 문의\nok 44 - classifyThread — 판단 갈림: 광고·협찬, 공유 질문, 오래 묵은 문의\n  ---\n  duration_ms: 0.14982\n  ...\n# Subtest: priorityOf — 마감 D-1·내 약속은 high, 이미 답장·참조는 low\nok 45 - priorityOf — 마감 D-1·내 약속은 high, 이미 답장·참조는 low\n  ---\n  duration_ms: 0.17203\n  ...\n# Subtest: analyzeInbox — trace 는 9단계 도구 호출과 데이터를 남긴다\nok 46 - analyzeInbox — trace 는 9단계 도구 호출과 데이터를 남긴다\n  ---\n  duration_ms: 2.579052\n  ...\n# Subtest: 상태 머신 — 알림은 alert_pending, 조용히 닫음은 closed 로 끝나고 전이는 표에만 있다\nok 47 - 상태 머신 — 알림은 alert_pending, 조용히 닫음은 closed 로 끝나고 전이는 표에만 있다\n  ---\n  duration_ms: 0.519541\n  ...\n# Subtest: analyzeInbox — N30(기본): 2건 답장 필요 + 2건 조용히 닫음\nok 48 - analyzeInbox — N30(기본): 2건 답장 필요 + 2건 조용히 닫음\n  ---\n  duration_ms: 0.64408\n  ...\n# Subtest: analyzeInbox — N31(복합): 마감 + 제안 2건을 올리고 광고 제안은 판단 갈림\nok 49 - analyzeInbox — N31(복합): 마감 + 제안 2건을 올리고 광고 제안은 판단 갈림\n  ---\n  duration_ms: 3.136102\n  ...\n# Subtest: analyzeInbox — 조용히 닫을 메일함(N21–N26)은 알림이 0건\nok 50 - analyzeInbox — 조용히 닫을 메일함(N21–N26)은 알림이 0건\n  ---\n  duration_ms: 0.810361\n  ...\n# Subtest: analyzeInbox — 판단 갈림 메일함(N27–N29)과 N31 T3 은 gray 알림만 7건 낸다\nok 51 - analyzeInbox — 판단 갈림 메일함(N27–N29)과 N31 T3 은 gray 알림만 7건 낸다\n  ---\n  duration_ms: 0.44604\n  ...\n# Subtest: analyzeInbox — 기본 규칙만으로 32개 메일함의 정답 미회신을 모두 잡는다 (재현율 1, 미탐 0, 오탐 7)\nok 52 - analyzeInbox — 기본 규칙만으로 32개 메일함의 정답 미회신을 모두 잡는다 (재현율 1, 미탐 0, 오탐 7)\n  ---\n  duration_ms: 2.779042\n  ...\n# Subtest: analyzeInbox — 스레드가 없는 빈 메일함은 조용히 비어 있다\nok 53 - analyzeInbox — 스레드가 없는 빈 메일함은 조용히 비어 있다\n  ---\n  duration_ms: 0.15221\n  ...\n# Subtest: ruleMatches — exact 규칙은 그 메일함·그 스레드 한 건에만, 분류 규칙은 같은 분류 전체에\nok 54 - ruleMatches — exact 규칙은 그 메일함·그 스레드 한 건에만, 분류 규칙은 같은 분류 전체에\n  ---\n  duration_ms: 0.413501\n  ...\n# Subtest: RUNBOOK 표 — 조용히 6종(Q1–Q6) · 답장 필요 4종(W1–W4) · 판단 갈림 1종(G1)\nok 55 - RUNBOOK 표 — 조용히 6종(Q1–Q6) · 답장 필요 4종(W1–W4) · 판단 갈림 1종(G1)\n  ---\n  duration_ms: 0.14212\n  ...\n1..55\n# tests 55\n# suites 0\n# pass 55\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2783.075431\n",
+      "stderr": "",
+      "seconds": 3.365,
+      "timed_out": false,
+      "name": "unit-tests",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "node scripts/benchmark.mjs --gate --no-write",
+      "exit_code": 0,
+      "stdout": "\nbenchmark repeat 7 (--no-write: reports/ 그대로)\nPASS  agentLearned recall == 1\nPASS  agentLearned precision >= 0.95\nPASS  agentLearned F1 > baseline F1 + 0.25\nPASS  agentLearned F1 > agentBase F1 (학습 효과)\nPASS  baseline has misses (baseline < agent)\nPASS  learning: 2 accepted, 1 blocked\n",
+      "stderr": "",
+      "seconds": 0.176,
+      "timed_out": false,
+      "name": "benchmark-gate",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "exit_code": 0,
+      "stdout": "문서-수치 대조: 55/55 통과 · 어긋남 0\n",
+      "stderr": "",
+      "seconds": 0.08,
+      "timed_out": false,
+      "name": "doc-sync",
+      "ok": true,
+      "why": "ok"
+    }
+  ],
+  "budgets": {
+    "ready_ms": {
+      "limit": 1500,
+      "measured": 455,
+      "ok": true
+    }
+  },
+  "unmeasured_budgets": [
+    "ci_p90_minutes"
+  ],
+  "verdict": "PASS",
+  "seconds": 5.22
+}
