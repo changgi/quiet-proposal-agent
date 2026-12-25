@@ -62,9 +62,9 @@ E2E 가 실제 Chromium 으로 같은 흐름을 몰았다: N29 오래 묵은 문
 ## 5. 저장소 · 커밋 · 배포
 
 - 저장소: https://github.com/changgi/quiet-proposal-agent (public, MIT)
-- 커밋: `a286ff5` v1.0.0 (47파일) → `ee5677f` Add CI workflow for testing and health checks (GitHub 웹 편집기로 추가된 워크플로) → 이 증빙 문서 갱신 커밋
-- CI: `.github/workflows/ci.yml` — 구문 검사 → `npm test`(55) → `node scripts/benchmark.mjs --gate --no-write` → `python3 scripts/verify_doc_sync.py --gate` → 서버 `/api/health`·`/`·`/app/app.js` 200·`/api/scenarios`. run `51762879605` **success**.
-- Pages: `main` / `/ (root)` (Deploy from a branch) — pages build `51762875524` · `51762614625` **success** 후 라이브 200(13,225 B). 라이브 E2E 37/37 통과(같은 Chromium, GitHub Pages 대상).
+- 커밋: `a286ff5` v1.0.0 (47파일) → `ee5677f` Add CI workflow for testing and health checks (GitHub 웹 편집기로 추가된 워크플로) → `4889602` 실측 증빙 통합 (이 문서·라이브 E2E·UI 감사 결과) → 최종 커밋은 증빙 문서만 갱신
+- CI: `.github/workflows/ci.yml` — 구문 검사 → `npm test`(55) → `node scripts/benchmark.mjs --gate --no-write` → `python3 scripts/verify_doc_sync.py --gate` → 서버 `/api/health`·`/`·`/app/app.js` 200·`/api/scenarios`. run `51762879605` (`ee5677f`) **success** · `51763100717` (`4889602`) **success**.
+- Pages: `main` / `/ (root)` (Deploy from a branch) — pages build `51763099595` (`4889602`) · `51762875524` (`ee5677f`) · `51762614625` (`a286ff5`) **success** 후 라이브 200(13,225 B). 라이브 E2E 37/37 통과(같은 Chromium, GitHub Pages 대상).
 - `agentic-repo-standard` 구성: `docs/PRODUCT.md` · `DESIGN.md` · `docs/SECURITY.md` · `.claude/skills/verify/SKILL.md` + `verify.recipe.json` · `docs/WEEKLY_MAINTENANCE.md` · `AGENTS.md` 절. lint 10/10 게이트 100.0, run 7/7 체크 PASS(기동 455ms, `ci_p90_minutes` 는 못 잼 N/A).
 
 ## 6. Google Drive 백업
